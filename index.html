@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Via Araucária - Baixe nosso App</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      header {
+        background-color: #0717a0;
+        color: #fff;
+        padding: 20px 0;
+        text-align: center;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      main h1 {
+        font-size: 2em;
+        margin-bottom: 10px;
+      }
+
+      main p {
+        font-size: 1.1em;
+        margin-bottom: 30px;
+        max-width: 500px;
+      }
+
+      .qrcode {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      canvas {
+        width: 200px;
+        height: 200px;
+      }
+
+      footer {
+        background-color: #ddd;
+        color: #555;
+        text-align: center;
+        padding: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h2>Via Araucária</h2>
+    </header>
+
+    <main>
+      <h1>Site oficial</h1>
+      <p>
+        Com o site oficial da Via Araucária, você acompanha pedágios, condições
+        das rodovias, recarrega tag e muito mais.
+      </p>
+
+      <div class="qrcode">
+        <canvas id="qr-code"></canvas>
+      </div>
+    </main>
+
+    <footer>&copy; 2025 Via Araucária - Todos os direitos reservados.</footer>
+
+    <!-- Biblioteca QRious para gerar o QR Code -->
+    <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+    <script>
+      const qr = new QRious({
+        element: document.getElementById("qr-code"),
+        value: "https://viaaraucaria.com.br",
+        size: 200,
+      });
+    </script>
+  </body>
+</html>
